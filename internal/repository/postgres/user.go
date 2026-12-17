@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/s-usmonalizoda25/ticket-engine/internal/domain"
 )
@@ -30,6 +31,10 @@ func (r *UserRepository) Create(ctx context.Context, user *domain.User) error {
 		&user.UpdatedAt,
 	)
 	if err != nil {
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == "23505" { // unique_violation: email занят
+			return domain.ErrAlreadyExists
+		}
 		return fmt.Errorf("failed to create user: %w", err)
 	}
 	return nil

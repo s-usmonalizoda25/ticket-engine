@@ -53,7 +53,7 @@ func main() {
 	ticketHandler.RegisterRoutes(mux)
 
 	server := &http.Server{
-		Addr:         ":8080",
+		Addr:         ":" + cfg.HTTPPort,
 		Handler:      mux,
 		ReadTimeout:  5 * time.Second,
 		WriteTimeout: 10 * time.Second,
@@ -64,7 +64,7 @@ func main() {
 	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
 
 	go func() {
-		log.Info("HTTP server running on port :8080")
+		log.Info("HTTP server running", zap.String("port", cfg.HTTPPort))
 		if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			log.Fatal("HTTP server failed", zap.Error(err))
 		}

@@ -13,6 +13,17 @@ type BuyTicketResponse struct {
 	Message  string `json:"message"`
 }
 
+type CreateUserRequest struct {
+	Email string `json:"email"`
+	Name  string `json:"name"`
+}
+
+type CreateEventRequest struct {
+	Title        string  `json:"title"`
+	TotalTickets int     `json:"total_tickets"`
+	Price        float64 `json:"price"`
+}
+
 type ErrorResponse struct {
 	Error string `json:"error"`
 }
